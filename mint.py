@@ -4,7 +4,7 @@ import os
 import requests
 import sys
 from web3 import Web3
-from web3.middleware import geth_poa_middleware
+from web3.middleware import ExtraDataToPOAMiddleware
 
 # --- Konfigurasi ---
 # Alamat kontrak (dari file JS)
@@ -28,7 +28,7 @@ except FileNotFoundError:
 def mint_warplet(private_key, fid):
     # 1. Pengaturan koneksi Web3
     w3 = Web3(Web3.HTTPProvider(BASE_RPC_URL))
-    w3.middleware_onion.inject(geth_poa_middleware, layer=0)
+    w3.middleware_onion.inject(ExtraDataToPOAMiddleware, layer=0)
 
     if not w3.is_connected():
         print("Error: Tidak dapat terhubung ke jaringan Base.")
